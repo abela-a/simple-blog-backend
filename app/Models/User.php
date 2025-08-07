@@ -55,4 +55,14 @@ class User extends Authenticatable
                 ->orWhere('email', 'LIKE', '%'.$search.'%');
         });
     }
+
+    public function posts()
+    {
+        return $this->hasMany(Post::class);
+    }
+
+    public function publishedPosts()
+    {
+        return $this->hasMany(Post::class)->published();
+    }
 }

@@ -44,4 +44,23 @@ class ApiResponse
 
         return response()->json($response, $code);
     }
+
+    public static function success($data, $message = null, $code = 200)
+    {
+        return self::sendResponse($data, $message, $code);
+    }
+
+    public static function error($message, $code = 500, $data = null)
+    {
+        $response = [
+            'success' => false,
+            'message' => $message,
+        ];
+
+        if ($data !== null) {
+            $response['data'] = $data;
+        }
+
+        return response()->json($response, $code);
+    }
 }

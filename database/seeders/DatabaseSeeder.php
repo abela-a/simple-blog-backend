@@ -18,6 +18,7 @@ class DatabaseSeeder extends Seeder
 
         if (app()->environment('local')) {
             $seeders[] = UserSeeder::class;
+            $seeders[] = PostSeeder::class;
         }
 
         $this->call($seeders);
