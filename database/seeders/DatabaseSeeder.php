@@ -12,8 +12,14 @@ class DatabaseSeeder extends Seeder
      */
     public function run(): void
     {
-        $this->call([
-            UserSeeder::class,
-        ]);
+        $seeders = [
+            //
+        ];
+
+        if (app()->environment('local')) {
+            $seeders[] = UserSeeder::class;
+        }
+
+        $this->call($seeders);
     }
 }
