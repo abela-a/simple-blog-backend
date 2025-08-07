@@ -17,12 +17,12 @@ class AuthControllerTest extends TestCase
     protected function setUp(): void
     {
         parent::setUp();
-        
+
         // Disable middleware for testing
         $this->withoutMiddleware([
             \App\Http\Middleware\RequestLogMiddleware::class,
         ]);
-        
+
         // Create a test user
         $this->testUser = User::factory()->create([
             'name' => 'Test User',
@@ -471,7 +471,7 @@ class AuthControllerTest extends TestCase
 
         // Assert
         $response->assertStatus(201);
-        
+
         $user = User::where('email', 'default@example.com')->first();
         $this->assertNotNull($user);
         // Add assertions for default values if any are set in the model
