@@ -319,9 +319,9 @@ class RequestLogMiddleware
                 'token_id' => $currentAccessToken->id,
                 'token_name' => $currentAccessToken->name,
                 'abilities' => $currentAccessToken->abilities,
-                'created_at' => $currentAccessToken->created_at?->toISOString(),
-                'last_used_at' => $currentAccessToken->last_used_at?->toISOString(),
-                'expires_at' => $currentAccessToken->expires_at?->toISOString(),
+                'created_at' => $currentAccessToken->created_at ? $currentAccessToken->created_at->toISOString() : null,
+                'last_used_at' => $currentAccessToken->last_used_at ? $currentAccessToken->last_used_at->toISOString() : null,
+                'expires_at' => $currentAccessToken->expires_at ? $currentAccessToken->expires_at->toISOString() : null,
             ];
         }
 

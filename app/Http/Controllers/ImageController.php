@@ -71,17 +71,17 @@ class ImageController extends Controller
 
             $path = "posts/{$type}/".$filename;
 
-            $storedPath = Storage::disk('public')->put($path, file_get_contents($image));
+            $uploaded = Storage::disk('public')->put($path, file_get_contents($image));
 
-            if (! $storedPath) {
+            if (! $uploaded) {
                 return ApiResponse::error('Failed to upload image', 500);
             }
 
-            $url = asset('storage/'.$storedPath);
+            $url = asset('storage/'.$path);
 
             return ApiResponse::success([
                 'filename' => $filename,
-                'path' => $storedPath,
+                'path' => $path,
                 'url' => $url,
                 'size' => $image->getSize(),
                 'mime_type' => $image->getMimeType(),

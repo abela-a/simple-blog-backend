@@ -17,12 +17,12 @@ class PostCollection extends ResourceCollection
         return [
             'data' => PostResource::collection($this->collection),
             'meta' => [
-                'total' => $this->total ?? $this->collection->count(),
-                'per_page' => $this->perPage ?? null,
-                'current_page' => $this->currentPage ?? 1,
-                'last_page' => $this->lastPage ?? 1,
-                'from' => $this->firstItem ?? 1,
-                'to' => $this->lastItem ?? $this->collection->count(),
+                'total' => $this->resource->total(),
+                'per_page' => $this->resource->perPage(),
+                'current_page' => $this->resource->currentPage(),
+                'last_page' => $this->resource->lastPage(),
+                'from' => $this->resource->firstItem(),
+                'to' => $this->resource->lastItem(),
             ],
         ];
     }

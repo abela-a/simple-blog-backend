@@ -4,6 +4,7 @@ namespace Tests\Feature;
 
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Hash;
 use Laravel\Sanctum\Sanctum;
 use Tests\TestCase;
@@ -39,6 +40,20 @@ class UserControllerTest extends TestCase
             'password' => Hash::make('password123'),
             'is_active' => true,
         ]);
+    }
+
+    protected function tearDown(): void
+    {
+        // Ensure any open transactions are cleaned up
+        try {
+            if (DB::transactionLevel() > 0) {
+                DB::rollBack();
+            }
+        } catch (\Exception $e) {
+            // Ignore transaction cleanup errors
+        }
+
+        parent::tearDown();
     }
 
     public function test_index_returns_all_users()
