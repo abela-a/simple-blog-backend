@@ -40,6 +40,14 @@ else
     echo "Skipping migrations - database not available"
 fi
 
+# Link storage directory
+echo "Linking storage directory..."
+if [ ! -L /var/www/html/public/storage ]; then
+    php artisan storage:link
+else
+    echo "Storage link already exists, skipping..."
+fi
+
 # Clear Laravel caches for development
 echo "Clearing Laravel caches..."
 php artisan optimize:clear
